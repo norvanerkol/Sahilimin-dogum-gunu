@@ -68,6 +68,8 @@ h1{font:400 clamp(24px,4.5vw,34px)/1.05 "DM Serif Display",Georgia,serif;margin:
 .t1 .bigheart{transform:scale(1.4)}.t2 .bigheart{transform:scale(1.9)}.t3 .bigheart{transform:scale(2.5)}
 .tdone .conf rect{animation:conf 2.4s both;transform-box:fill-box;transform-origin:center}
 .conf rect{opacity:0}
+.on .lid{animation:lid 1.2s 1.4s both cubic-bezier(.3,1.5,.6,1);transform-box:fill-box;transform-origin:left bottom}
+@keyframes lid{to{transform:translate(-30px,-40px) rotate(-18deg)}}
 .quiet .late2{opacity:1;animation:fadein 1s .8s both}.quiet .bigheart{transform:scale(1.3)}
 .box{background:#fff7f3;color:#3a1625;border-radius:16px;padding:16px 18px;min-height:118px;position:relative}
 .who{font-size:13px;font-weight:800;color:#b23a5c;margin-bottom:2px}
@@ -268,9 +270,10 @@ button:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
 .intro.blown .l{display:block;opacity:1;animation:fadein 1s both}
 .intro.blown .l2{animation-delay:1.3s}.intro.blown .l3{animation-delay:2.6s}
 .intro .l4{font:400 16px/1.45 "Instrument Sans",sans-serif;color:var(--mute);max-width:24em;margin:14px auto 0}.intro.blown .l4{animation-delay:4s}
+.intro .l5{font:600 16px/1.45 "Instrument Sans",sans-serif;color:var(--clay);max-width:24em;margin:8px auto 0}.intro.blown .l5{animation-delay:4.8s}
 .intro.blown h2,.intro.blown .sub{display:none}
 #startBtn{display:none}
-.intro.blown #startBtn{display:inline-flex;animation:fadein .8s 5.4s both}
+.intro.blown #startBtn{display:inline-flex;animation:fadein .8s 6s both}
 .intro.blown #blowBtn,.intro.blown .blowtip{display:none!important}
 .blowtip{margin:0;color:var(--olive);font:600 16px "Instrument Sans",sans-serif;animation:tw 1.2s ease-in-out infinite alternate}
 .blowtip button{border:0;background:none;color:var(--mute);text-decoration:underline;font:inherit;font-weight:400;font-size:14px;margin-left:6px}
@@ -297,6 +300,7 @@ button:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
     <p class="l l2">Seni çok seviyorum.</p>
     <p class="l l3">Bu da bizim hikayemiz.</p>
     <p class="l l4">Biliyorum şu an bana çok kızgınsın ve haklısın. Bunu oynamak zorunda değilsin. Ama oynarsan, sonunda sana söylemek istediklerim var.</p>
+    <p class="l l5">Bi de elindeki hediyeyi şimdilik açma. Ne zaman açacağını oyun sana söyleyecek.</p>
   </div>
   <h2>Bizim <em>Hikayemiz</em></h2>
   <p class="sub">15.12 · Liseden bugüne, bölüm bölüm.</p>
@@ -804,6 +808,14 @@ const S = [
      <g class="q2">${pola(110,200,120,160,-6,"../arsiv/a010","","",0)}</g>
      <text class="q2" x="410" y="315" text-anchor="middle" style="font:700 32px Caveat,cursive;fill:#7a4a1a">Malta'da kaldı...</text>
      <g class="q2"><g class="bob"><g transform="translate(410 360) scale(0.6)"><path d="M-30 -36 Q-34 0 -30 36 Q0 40 30 36 Q34 0 30 -36 Q0 -40 -30 -36Z" fill="#ffe14a" stroke="#c9a800" stroke-width="3"/>${[[-18,-22,5],[16,-26,4],[20,18,6],[-20,22,4],[0,28,3]].map(([a,b,r]) => `<circle cx="${a}" cy="${b}" r="${r}" fill="#c9b02a" opacity=".6"/>`).join("")}<circle cx="-10" cy="-6" r="9" fill="#fff"/><circle cx="10" cy="-6" r="9" fill="#fff"/><circle cx="-8" cy="-5" r="4" fill="#2a6fd6"/><circle cx="12" cy="-5" r="4" fill="#2a6fd6"/><path d="M-14 10 Q0 22 14 10" stroke="#7a3a1a" stroke-width="3" fill="#fff"/><rect x="-24" y="36" width="48" height="10" fill="#8a5a2a"/></g></g></g>`},
+ { ch:"Bölüm 4: Sevgiliyiz", who:"Ben",
+   t:"Şimdi elindeki hediyeyi açabilirsin.",
+   art: `<rect width="800" height="500" fill="#ece6dc"/>
+     ${[[200,120],[600,110],[300,80],[520,70],[160,260],[650,250]].map(([x, y], k) => `<path class="twinkle" style="animation-delay:${k*.25}s" d="M${x} ${y - 12} L${x + 4} ${y - 4} L${x + 12} ${y} L${x + 4} ${y + 4} L${x} ${y + 12} L${x - 4} ${y + 4} L${x - 12} ${y} L${x - 4} ${y - 4}Z" fill="#f2b33d"/>`).join("")}
+     <rect y="400" width="800" height="100" fill="#d8cfbf"/>
+     <g class="pop"><rect x="310" y="250" width="180" height="150" rx="6" fill="#c98e7e"/><rect x="390" y="250" width="20" height="150" fill="#5e6b4e"/>
+       <g class="lid"><rect x="296" y="220" width="208" height="38" rx="6" fill="#d9a191"/><rect x="390" y="220" width="20" height="38" fill="#5e6b4e"/><path d="M400 220 q-40 -46 -52 -10 q-4 14 52 10 q40 -46 52 -10 q4 14 -52 10" fill="none" stroke="#5e6b4e" stroke-width="8"/></g></g>
+     <text class="fadeLate" x="400" y="90" text-anchor="middle" style="animation-delay:2.4s;font:700 50px Caveat,cursive;fill:#5e6b4e">Şimdi aç!</text>`},
  { ch:"Bölüm 4: Sevgiliyiz", who:"Ben",
    t:"Bi de bizden birkaç kare.",
    art: `<rect width="800" height="500" fill="#e9e1d4"/>
