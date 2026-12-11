@@ -748,7 +748,8 @@ const S = [
      <rect x="40" y="300" width="90" height="90" fill="#c99a5a"/><path d="M40 300 L85 320 L130 300" stroke="#a87a3a" stroke-width="3" fill="none"/><rect x="60" y="230" width="60" height="70" fill="#d8aa6a"/>
      ${[0,1,2,3,4,5].map(k => { const x = 175 + k*70, h = 95 + (k%2)*18; return `<g class="bag" style="animation-delay:${.4 + k*.35}s"><path d="M${x} 392 Q${x - 44} 392 ${x - 40} ${392 - h*.55} Q${x - 30} ${392 - h} ${x} ${392 - h} Q${x + 30} ${392 - h} ${x + 40} ${392 - h*.55} Q${x + 44} 392 ${x} 392Z" fill="${k%2 ? "#2a2a2a" : "#3a3a3a"}"/><path d="M${x - 10} ${392 - h} q10 -18 20 0" stroke="#3a3a3a" stroke-width="5" fill="none"/><circle cx="${x}" cy="${392 - h*.5}" r="16" fill="#ffd59e"/><text x="${x}" y="${398 - h*.5}" text-anchor="middle" style="font:800 18px Instrument Sans;fill:#2a0b18">${k + 1}</text></g>`; }).join("")}
      ${person(620,330,ME,{s:.9,eye:"lookL",smile:1})}${person(720,330,YOU,{s:.9,eye:"lookL",smile:1})}
-     <text class="fadeLate" x="350" y="230" text-anchor="middle" style="animation-delay:3s;font:700 40px Caveat,cursive;fill:#5a2a1a">6 poşet!</text>`},
+     <text class="fadeLate" x="350" y="230" text-anchor="middle" style="animation-delay:3s;font:700 40px Caveat,cursive;fill:#5a2a1a">6 poşet!</text>
+     ${pola(690,140,110,150,5,"../arsiv/a030","","pop",3.6)}`},
  { ch:"Bölüm 4: Sevgiliyiz", who:"Ben",
    t:"Ve sonra Barcelona'ya taşınacağın için birlikte ağladık.",
    art: `<rect width="800" height="500" fill="#2a2440"/>
@@ -789,7 +790,8 @@ const S = [
      <path d="M280 372 q30 -10 60 0 t60 0 t60 0 t60 0 t60 0" stroke="#bfe6fb" stroke-width="4" fill="none"/>
      ${[[300,300],[380,270],[420,290],[500,305],[440,260]].map(([x, y], k) => `<circle class="splash2" cx="${x}" cy="${y}" r="${5 + k%3*2}" fill="#dff4ff" style="animation-delay:${k*.3}s"/>`).join("")}
      <text class="fadeLate" x="200" y="300" text-anchor="middle" style="font:800 30px Instrument Sans;fill:#fff;paint-order:stroke;stroke:#1f5f8f;stroke-width:5px">brrr</text>
-     <text class="fadeLate" x="610" y="290" text-anchor="middle" style="animation-delay:3s;font:700 34px Caveat,cursive;fill:#fff">hahaha</text>`},
+     <text class="fadeLate" x="610" y="290" text-anchor="middle" style="animation-delay:3s;font:700 34px Caveat,cursive;fill:#fff">hahaha</text>
+     ${pola(680,120,150,112,4,"../arsiv/a042","","pop",3.4)}`},
  { ch:"Bölüm 4: Sevgiliyiz", who:"Ben",
    t:"Malta'dan dönerken bi şey fark ettik. Çantanda bi şey eksikti. Neydi hatırlıyo musun?",
    quiz:{ options:["Güneş gözlüğün","SpongeBob'lu süsün","Kulaklığın","Pasaportun"], answer:1, wrong:["Yok o duruyodu","Bi daha düşün"] },
@@ -968,7 +970,7 @@ $("homeBtn").onclick = () => {
   $("blowBtn").hidden = false; $("blowTip").hidden = true;
   i = 0;
 };
-const ARSIV = ["gozluk","arsiv/a009.jpg","malta","opucuk","ucumuz","arsiv/a004.jpg","kopek","uyku","arsiv/a002.jpg","arsiv/a005.jpg","arsiv/a008.jpg","yemek","arsiv/a010.jpg","surat","selfie","bebek","arsiv/a006.jpg","arsiv/a011.jpg","cocuklar","kart","arsiv/a001.jpg","arsiv/a007.jpg","arsiv/a003.jpg","arsiv/a017.jpg","arsiv/a018.jpg","arsiv/a019.jpg","arsiv/a020.jpg","arsiv/a024.jpg","arsiv/a026.jpg","arsiv/a014.jpg","arsiv/a015.jpg","arsiv/a021.jpg","arsiv/a022.jpg","arsiv/a023.jpg","arsiv/a025.jpg","arsiv/a027.jpg","arsiv/a016.jpg","arsiv/a012.jpg","arsiv/a013.jpg","arsiv/a028.jpg","arsiv/a029.jpg","v:v1","v:v2","v:arsiv/v3"];
+const ARSIV = ["gozluk","arsiv/a009.jpg","malta","opucuk","ucumuz","arsiv/a004.jpg","kopek","uyku","arsiv/a002.jpg","arsiv/a005.jpg","arsiv/a008.jpg","yemek","arsiv/a010.jpg","surat","selfie","bebek","arsiv/a006.jpg","arsiv/a011.jpg","cocuklar","kart","arsiv/a001.jpg","arsiv/a007.jpg","arsiv/a003.jpg","arsiv/a017.jpg","arsiv/a018.jpg","arsiv/a019.jpg","arsiv/a020.jpg","arsiv/a024.jpg","arsiv/a026.jpg","arsiv/a014.jpg","arsiv/a015.jpg","arsiv/a021.jpg","arsiv/a022.jpg","arsiv/a023.jpg","arsiv/a025.jpg","arsiv/a027.jpg","arsiv/a016.jpg","arsiv/a012.jpg","arsiv/a013.jpg","arsiv/a028.jpg","arsiv/a029.jpg","arsiv/a030.jpg","arsiv/a031.jpg","arsiv/a032.jpg","arsiv/a033.jpg","arsiv/a034.jpg","arsiv/a035.jpg","arsiv/a036.jpg","arsiv/a037.jpg","arsiv/a038.jpg","arsiv/a039.jpg","arsiv/a040.jpg","arsiv/a041.jpg","arsiv/a042.jpg","arsiv/a043.jpg","arsiv/a044.jpg","arsiv/a045.jpg","arsiv/a046.jpg","arsiv/a047.jpg","v:v1","v:v2","v:arsiv/v3"];
 const arsSrc = n => n.startsWith("v:") ? (n.includes("/") ? n.slice(2) + ".mp4" : "foto/" + n.slice(2) + ".mp4") : (n.includes("/") ? n : "foto/" + n + ".jpg");
 function openArsiv() {
   $("arsN").textContent = ARSIV.length + " anı";
