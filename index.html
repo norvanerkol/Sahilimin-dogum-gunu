@@ -242,7 +242,7 @@ button:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
 .intro .go{flex:none;padding:0 34px}
 .intro.out{animation:fadeout .6s both}
 .arsBtn{border:0;background:none;color:var(--olive);font:600 15px "Instrument Sans",sans-serif;text-decoration:underline;text-underline-offset:3px;padding:6px}
-.intro #arsBtn1{display:none}.intro.blown #arsBtn1{display:inline-block;animation:fadein .8s 5.8s both}
+.intro #arsBtn1{display:none}.intro.blown #arsBtn1{display:inline-block;animation:fadein .8s 5.4s both}
 .endscr .arsBtn{animation:fadein .8s 3.2s both}
 .arsiv{position:fixed;inset:0;z-index:40;background:var(--bg);overflow-y:auto;-webkit-overflow-scrolling:touch}
 .arsiv header{position:sticky;top:0;display:flex;align-items:center;gap:10px;padding:16px 16px 12px;background:var(--bg);z-index:1}
@@ -270,10 +270,10 @@ button:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
 .intro.blown .l{display:block;opacity:1;animation:fadein 1s both}
 .intro.blown .l2{animation-delay:1.3s}.intro.blown .l3{animation-delay:2.6s}
 .intro .l4{font:400 16px/1.45 "Instrument Sans",sans-serif;color:var(--mute);max-width:24em;margin:14px auto 0}.intro.blown .l4{animation-delay:4s}
-.intro .l5{font:600 16px/1.45 "Instrument Sans",sans-serif;color:var(--clay);max-width:24em;margin:8px auto 0}.intro.blown .l5{animation-delay:4.8s}
+.intro .l5{font:600 16px/1.45 "Instrument Sans",sans-serif;color:var(--clay);max-width:24em;margin:8px auto 0}.intro.blown .l5{animation-delay:4s}
 .intro.blown h2,.intro.blown .sub{display:none}
 #startBtn{display:none}
-.intro.blown #startBtn{display:inline-flex;animation:fadein .8s 6s both}
+.intro.blown #startBtn{display:inline-flex;animation:fadein .8s 5s both}
 .intro.blown #blowBtn,.intro.blown .blowtip{display:none!important}
 .blowtip{margin:0;color:var(--olive);font:600 16px "Instrument Sans",sans-serif;animation:tw 1.2s ease-in-out infinite alternate}
 .blowtip button{border:0;background:none;color:var(--mute);text-decoration:underline;font:inherit;font-weight:400;font-size:14px;margin-left:6px}
@@ -299,7 +299,6 @@ button:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
     <p class="l l1">Doğum günün kutlu olsun.</p>
     <p class="l l2">Seni çok seviyorum.</p>
     <p class="l l3">Bu da bizim hikayemiz.</p>
-    <p class="l l4">Biliyorum şu an bana çok kızgınsın ve haklısın. Bunu oynamak zorunda değilsin. Ama oynarsan, sonunda sana söylemek istediklerim var.</p>
     <p class="l l5">Bi de elindeki hediyeyi şimdilik açma. Ne zaman açacağını oyun sana söyleyecek.</p>
   </div>
   <h2>Sahil’le Nono’nun<br><em>5 Yılı</em></h2>
@@ -839,67 +838,7 @@ const S = [
    vids:["v1","v2"],
    art: `<rect width="800" height="500" fill="#e4dccf"/>
      ${Array.from({length:17},(_, k) => `<line x1="${k*50}" y1="0" x2="${k*50}" y2="500" stroke="#dbd2c3" stroke-width="2"/>`).join("")}`},
- { ch:"Bölüm 5: Şimdi", who:"Ben",
-   t:"Çok kötü kavga ettik. Sana daha önce de söz vermiştim ama tutmadım.",
-   art: `<rect width="800" height="500" fill="#3a3a4a"/>
-     ${Array.from({length:40},(_, k) => `<line class="rain" x1="${(k*61)%800}" y1="${(k*37)%300}" x2="${(k*61)%800 - 8}" y2="${(k*37)%300 + 26}" stroke="#9aa6c4" stroke-width="2" opacity=".5" style="animation-delay:${(k%8)*.12}s"/>`).join("")}
-     <rect y="390" width="800" height="110" fill="#2a2a36"/>
-     <path d="M300 160 V90 A100 100 0 0 1 500 90 V160" fill="none" stroke="#5e6b4e" stroke-width="5" opacity=".6"/>
-     ${person(400,330,ME,{eye:"",s:1.1})}
-     `},
- { ch:"Bölüm 5: Şimdi", who:"Ben",
-   t:"Bi şeyleri aptal bi şekilde değiştirmeye çalıştım. Her şeyi elime yüzüme bulaştırdım. Senin arkandan iş çevirdim. Bunun için çok üzgünüm.",
-   art: `<rect width="800" height="500" fill="#4a4652"/>
-     <rect y="390" width="800" height="110" fill="#34313c"/>
-     <path class="fadeLate" d="M300 170 c40 -60 90 40 130 -20 s-80 -50 -60 10 s110 40 120 -30 s-150 -10 -110 50 s120 -20 90 -60 s-60 80 -130 30" fill="none" stroke="#8a8494" stroke-width="4" stroke-linecap="round"/>
-     ${person(400,330,ME,{s:1.1})}`},
- { ch:"Bölüm 5: Şimdi", who:"Ben",
-   t:"Seni kandırılmış, aptal yerine konmuş hissettirdim. Sana yalan söylediğimi düşünüyosun. Bunu sana ben yaşattım.",
-   art: `<rect width="800" height="500" fill="#4e4a56"/>
-     <rect y="390" width="800" height="110" fill="#38343f"/>
-     ${person(400,330,YOU,{s:1.1})}`},
- { ch:"Bölüm 5: Şimdi", who:"Ben",
-   t:"Seni hayal kırıklığına uğrattım. Seni de aşkımızı da yüzüstü bıraktım. Bu yüzden çok mutsuzum. Özür dilerim.",
-   art: `<rect width="800" height="500" fill="#57525c"/>
-     <rect y="390" width="800" height="110" fill="#3e3a45"/>
-     <ellipse cx="400" cy="300" rx="180" ry="150" fill="#fff3d6" opacity=".06"/>
-     ${person(400,330,ME,{s:1.1})}
-     <path class="fadeLate" d="M400 312 C380 299 377 282 390 278 C397 276 400 281 400 285 C400 281 403 276 410 278 C423 282 420 299 400 312Z" fill="#c98e7e" transform="translate(0 66)"/>`},
- { ch:"Bölüm 5: Şimdi", who:"Ben",
-   t:"Bundan sonra bi şey olduğunda, sen sormadan önce sana söyleyeceğim. Bi karar vermeden önce seninle konuşacağım. Sana söz verdiğim bi şeyi yapamayacaksam, bunu baştan söyleyeceğim. Her şeyi seni düşünerek yapacağım.",
-   art: `<rect width="800" height="500" fill="#ece6dc"/>
-     <circle class="fadeLate" cx="620" cy="110" r="50" fill="#f2d9a0" opacity=".7"/>
-     <rect y="390" width="800" height="110" fill="#d8cfbf"/>
-     ${person(400,330,ME,{s:1.1,smile:1})}`},
- { ch:"Bölüm 5: Şimdi", who:"Ben",
-   t:"Hatalarımdan ders çıkardım. Bundan sonra sana her şeyi anlatacağım. Arkandan iş çevirmek yerine, kavga etsek bile seninle konuşacağım. Gerekirse sabaha kadar aynı yerde otururuz. Ne gerekiyorsa yaparım.",
-   art: `<rect width="800" height="500" fill="#3e4258"/>
-     <rect class="fadeLate" style="animation-delay:2.2s" width="800" height="500" fill="#f3e6cf"/>
-     <rect x="560" y="70" width="170" height="140" rx="6" fill="#1e2238" stroke="#e8e0d2" stroke-width="8"/>
-     <circle cx="610" cy="120" r="18" fill="#f6f0d8"/>
-     <g class="fadeLate" style="animation-delay:2.2s"><rect x="564" y="74" width="162" height="132" fill="#bfe3ee"/><circle cx="680" cy="170" r="26" fill="#f6c95a"/></g>
-     <rect y="390" width="800" height="110" fill="#8a6a50"/>
-     <rect x="200" y="300" width="300" height="70" rx="16" fill="#3f5a3e"/><rect x="190" y="280" width="320" height="40" rx="14" fill="#4b6a49"/><rect x="200" y="368" width="10" height="22" fill="#2a2a2a"/><rect x="490" y="368" width="10" height="22" fill="#2a2a2a"/>
-     ${person(300,300,ME,{eye:"lookR"})}${person(400,300,YOU,{eye:"lookL"})}
-     <text class="fadeLate" x="645" y="250" text-anchor="middle" style="animation-delay:2.6s;font:700 28px Caveat,cursive;fill:#5e6b4e">sabaha kadar</text>`},
- { ch:"Bölüm 5: Şimdi", who:"Ben",
-   t:"Bu oyun zaten senin doğum günü hediyendi. Ama hikayemizin devamını yazabilmek için bu son kısmı tekrar yazmam gerekti. Ne kadar mutlu olduğumuzu ve seni ne kadar çok sevdiğimi hatırla diye.",
-   art: `<rect width="800" height="500" fill="#ece6dc"/>
-     ${Array.from({length:12},(_, k) => `<path class="twinkle" style="animation-delay:${k*.2}s" d="M${60 + (k*67)%700} ${50 + (k*41)%160} c-6 -6 -14 0 -8 8 l8 8 l8 -8 c6 -8 -2 -14 -8 -8z" fill="#c98e7e" opacity=".7"/>`).join("")}
-     <rect y="390" width="800" height="110" fill="#d8cfbf"/>
-     ${person(330,330,ME,{eye:"lookR",smile:1})}
-     ${pola(560,230,150,200,4,"ucumuz","","pop",1)}`},
- { ch:"Bölüm 5: Şimdi", who:"Ben",
-   t:"Ne yapmam gerektiğini biliyodum ama yapmadım. O yüzden senden bi şans daha değil, son bi şans istiyorum. Son bi süre. Sonunda yine ayrılmak istersen kararına saygı duyacağım. Karar senin.",
-   quiz:{ options:["Tamam","Biraz zaman istiyorum"], any:true, answer:0, wrong:[""] },
-   afterBy:["Teşekkür ederim. Seni çok seviyorum.","Tamam, acele yok. İstediğin kadar zaman al. Karar senin."],
-   art: `<rect width="800" height="500" fill="#ece6dc"/>
-     <path d="M280 390 V170 A120 120 0 0 1 520 170 V390Z" fill="#e1d6c6" stroke="#5e6b4e" stroke-width="5"/>
-     <rect y="390" width="800" height="110" fill="#b89a78"/>
-     <g class="ansR">${person(250,330,ME,{eye:"lookR"})}</g>
-     <g class="ansL">${person(550,330,YOU,{eye:"lookL"})}</g>
-     <path class="q2" d="M400 250 C362 226 356 194 380 186 C394 182 400 192 400 198 C400 192 406 182 420 186 C444 194 438 226 400 250Z" fill="#c98e7e"/>`},
- { ch:"Bölüm 5: Şimdi", who:"Ben",
+ { ch:"Bölüm 5: Bugün", who:"Ben",
    t:"Bu da bizim hikayemiz. Devamını seninle yazmak istiyorum.",
    art: `<rect width="800" height="500" fill="#ece6dc"/>
      <g class="pop"><path d="M400 120 Q300 96 180 110 V400 Q300 386 400 410Z" fill="#f8f4ee" stroke="#5e6b4e" stroke-width="4"/><path d="M400 120 Q500 96 620 110 V400 Q500 386 400 410Z" fill="#f8f4ee" stroke="#5e6b4e" stroke-width="4"/>
@@ -907,10 +846,9 @@ const S = [
        ${[0,1].map(k => `<path d="M420 ${162 + k*40} Q500 ${150 + k*40} 590 ${160 + k*40}" stroke="#c8bba8" stroke-width="3" fill="none"/>`).join("")}
        <path class="fadeLate" d="M500 330 c-10 -10 -24 0 -14 14 l14 14 l14 -14 c10 -14 -4 -24 -14 -14z" fill="#c98e7e"/>
        <text class="fadeLate" x="505" y="300" text-anchor="middle" style="font:700 26px Caveat,cursive;fill:#5e6b4e">devamı...</text></g>`},
- { ch:"Bölüm 5: Şimdi", who:"Ben",
+ { ch:"Bölüm 5: Bugün", who:"Ben",
    t:"Doğum günün kutlu olsun. Seni çok seviyorum.",
    tap:{n:3, hint:"Kalbe dokun"},
-   byChoice:{1:{t:"Oyunu bitirdin. Tebrikler. Doğum günün kutlu olsun. İyi ki varsın.", notap:true}},
    art: `<rect width="800" height="500" fill="#ece6dc"/>
      <rect y="400" width="800" height="100" fill="#d8cfbf"/>
      ${person(150,340,ME,{eye:"lookR",smile:1})}${person(650,340,YOU,{eye:"lookL",smile:1})}
@@ -918,17 +856,6 @@ const S = [
      <text class="late2" x="400" y="80" text-anchor="middle" style="font:400 50px Instrument Serif,serif;fill:#2b2622">İyi ki doğdun</text>
      <g class="conf">${Array.from({length:40},(_, k) => `<rect x="${(k*53)%780 + 10}" y="${(k*29)%80}" width="10" height="16" fill="${["#c98e7e","#5e6b4e","#f2b33d","#24427a","#ff8fa3"][k%5]}" style="animation-delay:${(k%9)*.1}s;--r:${(k*47)%360}deg"/>`).join("")}</g>
      <g class="late2">${pola(660,170,110,190,6,"../arsiv/a024","","",0)}</g>`},
- { ch:"Bölüm 5: Şimdi", who:"Ben",
-   t:"Cevabın ne olursa olsun, ben bugün bütün gün aşağıda seni bekliyorum. Ne zaman istersen konuşalım. Ne olur bize son bi şans ver.",
-   art: `<rect width="800" height="500" fill="#dfe7ec"/>
-     <rect x="180" y="20" width="440" height="400" fill="#e9dccb"/>
-     ${[[230,60],[350,60],[470,60],[230,170],[470,170]].map(([x, y]) => `<rect x="${x}" y="${y}" width="80" height="80" rx="4" fill="#bcd3e0" stroke="#fff" stroke-width="6"/>`).join("")}
-     <g><rect x="350" y="170" width="80" height="80" rx="4" fill="#f6d79a" stroke="#fff" stroke-width="6"/><circle class="fadeLate" cx="390" cy="218" r="9" fill="#c98e7e"/></g>
-     <path d="M330 420 V310 A60 60 0 0 1 450 310 V420Z" fill="#5e6b4e"/><circle cx="430" cy="368" r="4" fill="#e8d9b0"/>
-     <rect y="420" width="800" height="80" fill="#b8b2a6"/>
-     ${person(560,410,ME,{eye:"lookL",smile:1})}
-     <path class="fadeLate" d="M560 380 C544 370 541 357 551 354 C556 352 560 356 560 359 C560 356 564 352 569 354 C579 357 576 370 560 380Z" fill="#c98e7e" transform="translate(0 -40)"/>
-     <text class="fadeLate" x="660" y="330" text-anchor="middle" style="animation-delay:3s;font:700 30px Caveat,cursive;fill:#5e6b4e">buradayım</text>`},
 
 ];
 
@@ -940,7 +867,7 @@ S.forEach(s => s.ch = s.ch || "Bölüm 1: Lise");
 const CH = [...new Set(S.map(s => s.ch))];
 const slug = c => "bolum-" + (+(/Bölüm (\d+)/.exec(c) || [0, 1])[1]);
 $("chapnav").hidden = !TEST_NAV;
-const META = {0:["Sen","Önce sen"],1:["Lise yılları","Sadece arkadaşız"],2:["Milano","Yakın arkadaşlık","Milano, İtalya"],3:["İlk günümüz","İlk öpücük"],4:["Sevgiliyiz","Birliktelik"],5:["Şimdi","Sana söylemek istediklerim"]};
+const META = {0:["Sen","Önce sen"],1:["Lise yılları","Sadece arkadaşız"],2:["Milano","Yakın arkadaşlık","Milano, İtalya"],3:["İlk günümüz","İlk öpücük"],4:["Sevgiliyiz","Birliktelik"],5:["Bugün","Doğum günün"]};
 const chN = c => +(/Bölüm (\d+)/.exec(c) || [0, 1])[1];
 const two = n => String(n).padStart(2, "0");
 S.forEach(s => { if (/Malta/.test(s.t)) s.place = "Malta"; });
